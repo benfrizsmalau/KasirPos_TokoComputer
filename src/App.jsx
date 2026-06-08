@@ -8,6 +8,7 @@ import { SetupPage } from './pages/auth/SetupPage.jsx'
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage.jsx'
 import { BrandsPage } from './pages/master/BrandsPage.jsx'
 import { CategoriesPage } from './pages/master/CategoriesPage.jsx'
+import { ProductsPage } from './pages/master/ProductsPage.jsx'
 import { SuppliersPage } from './pages/master/SuppliersPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
@@ -66,7 +67,7 @@ export default function App() {
               <ProtectedRoute requireAdmin><SuppliersPage /></ProtectedRoute>
             } />
             <Route path="master/products" element={
-              <ProtectedRoute requireAdmin><PlaceholderPage name="ProductsPage — T7" /></ProtectedRoute>
+              <ProtectedRoute requireAdmin><ProductsPage /></ProtectedRoute>
             } />
             <Route path="dashboard" element={<ComingSoon name="Dashboard" />} />
             <Route path="history" element={<ComingSoon name="Riwayat" />} />
