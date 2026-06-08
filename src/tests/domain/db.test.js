@@ -1,5 +1,5 @@
 // src/tests/domain/db.test.js
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { db } from '../../db/localDb.js'
 
 describe('Dexie DB schema', () => {

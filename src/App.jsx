@@ -18,21 +18,6 @@ import { HistoryPage } from './pages/history/HistoryPage.jsx'
 import { ReportsPage } from './pages/reports/ReportsPage.jsx'
 import { SettingsPage } from './pages/settings/SettingsPage.jsx'
 
-// Auth pages (created in T2-T3, placeholders until then)
-const PlaceholderPage = ({ name }) => (
-  <div className="flex items-center justify-center h-screen bg-background">
-    <p className="text-muted-foreground font-mono text-sm">{name}</p>
-  </div>
-)
-
-function ComingSoon({ name }) {
-  return (
-    <div className="flex items-center justify-center h-64 text-muted-foreground font-mono">
-      {name} — coming in Phase 3
-    </div>
-  )
-}
-
 export default function App() {
   return (
     <Providers>
