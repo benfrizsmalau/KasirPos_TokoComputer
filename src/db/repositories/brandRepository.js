@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 export const brandRepository = {
   async findAll(activeOnly = false) {
-    if (activeOnly) return db.brands.where('isActive').equals(1).toArray()
+    if (activeOnly) return (await db.brands.toArray()).filter(item => item.isActive)
     return db.brands.toArray()
   },
   async create(name) {

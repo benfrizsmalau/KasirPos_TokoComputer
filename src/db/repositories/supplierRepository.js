@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 export const supplierRepository = {
   async findAll(activeOnly = false) {
-    if (activeOnly) return db.suppliers.where('isActive').equals(1).toArray()
+    if (activeOnly) return (await db.suppliers.toArray()).filter(item => item.isActive)
     return db.suppliers.toArray()
   },
   async create(data) {

@@ -10,6 +10,7 @@ import { BrandsPage } from './pages/master/BrandsPage.jsx'
 import { CategoriesPage } from './pages/master/CategoriesPage.jsx'
 import { ProductsPage } from './pages/master/ProductsPage.jsx'
 import { SuppliersPage } from './pages/master/SuppliersPage.jsx'
+import { KasirPage } from './pages/kasir/KasirPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -53,7 +54,7 @@ export default function App() {
               path="sales"
               element={
                 <RequireShift>
-                  <PlaceholderPage name="KasirPage — T8" />
+                  <KasirPage />
                 </RequireShift>
               }
             />

@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 export const productRepository = {
   async findAll(activeOnly = false) {
-    if (activeOnly) return db.products.where('isActive').equals(1).toArray()
+    if (activeOnly) return (await db.products.toArray()).filter(product => product.isActive)
     return db.products.toArray()
   },
   async findById(id) {
@@ -15,7 +15,7 @@ export const productRepository = {
   async search(query, activeOnly = true) {
     const q = query.toLowerCase()
     let products = activeOnly
-      ? await db.products.where('isActive').equals(1).toArray()
+      ? (await db.products.toArray()).filter(product => product.isActive)
       : await db.products.toArray()
     return products.filter(p =>
       p.name.toLowerCase().includes(q) ||
