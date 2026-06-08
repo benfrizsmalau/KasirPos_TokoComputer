@@ -16,6 +16,7 @@ import { ShiftReportPrintPage } from './pages/invoice/ShiftReportPrintPage.jsx'
 import { DashboardPage } from './pages/dashboard/DashboardPage.jsx'
 import { HistoryPage } from './pages/history/HistoryPage.jsx'
 import { ReportsPage } from './pages/reports/ReportsPage.jsx'
+import { SettingsPage } from './pages/settings/SettingsPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -78,7 +79,7 @@ export default function App() {
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="reports" element={<ProtectedRoute requireAdmin><ReportsPage /></ProtectedRoute>} />
-            <Route path="settings" element={<ComingSoon name="Pengaturan" />} />
+            <Route path="settings" element={<ProtectedRoute requireAdmin><SettingsPage /></ProtectedRoute>} />
             <Route index element={<Navigate to="/sales" replace />} />
           </Route>
 
