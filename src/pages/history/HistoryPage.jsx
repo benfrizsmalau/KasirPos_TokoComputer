@@ -9,7 +9,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../componen
 import { Input } from '../../components/ui/input.jsx'
 import { Label } from '../../components/ui/label.jsx'
 import { saleRepository } from '../../db/repositories/saleRepository.js'
+import { settingsRepository } from '../../db/repositories/settingsRepository.js'
 import { formatMoney } from '../../domain/money.js'
+import { formatReceipt } from '../../domain/print/receiptFormatter.js'
 import { useAuthStore } from '../../store/authStore.js'
 
 export function HistoryPage() {
@@ -37,6 +39,18 @@ export function HistoryPage() {
     const { items } = await saleRepository.findById(sale.id)
     setDetailTarget(sale)
     setDetailItems(items)
+  }
+
+  async function handlePrintInvoice(sale) {
+    try {
+      const { sale: savedSale, items } = await saleRepository.findById(sale.id)
+      const settings = await settingsRepository.get()
+      const receiptData = formatReceipt(savedSale, items, settings)
+      sessionStorage.setItem('invoiceData', JSON.stringify(receiptData))
+      window.open('/print/invoice', '_blank')
+    } catch (err) {
+      toast.error('Gagal cetak invoice: ' + err.message)
+    }
   }
 
   async function handleVoid() {
@@ -74,6 +88,11 @@ export function HistoryPage() {
       cell: ({ row }) => (
         <div className="flex gap-1">
           <Button size="sm" variant="ghost" onClick={() => openDetail(row.original)}>Detail</Button>
+          {row.original.status === 'PAID' && (
+            <Button size="sm" variant="ghost" onClick={() => handlePrintInvoice(row.original)} aria-label={`Cetak ${row.original.receiptNumber}`}>
+              Cetak
+            </Button>
+          )}
           {isAdmin && row.original.status === 'PAID' && (
             <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => setVoidTarget(row.original)} aria-label={`Void ${row.original.receiptNumber}`}>
               <XCircle className="w-4 h-4" />
