@@ -1,11 +1,23 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Providers } from './providers.jsx'
+import { ProtectedRoute } from './components/auth/ProtectedRoute.jsx'
+import { RequireShift } from './components/auth/RequireShift.jsx'
+import { AppLayout } from './components/layout/AppLayout.jsx'
 
+// Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
   <div className="flex items-center justify-center h-screen bg-background">
     <p className="text-muted-foreground font-mono text-sm">{name}</p>
   </div>
 )
+
+function ComingSoon({ name }) {
+  return (
+    <div className="flex items-center justify-center h-64 text-muted-foreground font-mono">
+      {name} — coming in Phase 3
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -13,27 +25,51 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           {/* Public */}
-          <Route path="/setup" element={<PlaceholderPage name="SetupPage" />} />
-          <Route path="/login" element={<PlaceholderPage name="LoginPage" />} />
-          <Route path="/forgot-password" element={<PlaceholderPage name="ForgotPasswordPage" />} />
+          <Route path="/login" element={<PlaceholderPage name="LoginPage — T3" />} />
+          <Route path="/setup" element={<PlaceholderPage name="SetupPage — T2" />} />
+          <Route path="/forgot-password" element={<PlaceholderPage name="ForgotPasswordPage — T3" />} />
 
-          {/* App */}
-          <Route path="/" element={<PlaceholderPage name="DashboardPage" />} />
-          <Route path="/kasir" element={<PlaceholderPage name="KasirPage" />} />
-          <Route path="/master/products" element={<PlaceholderPage name="ProductsPage" />} />
-          <Route path="/master/categories" element={<PlaceholderPage name="CategoriesPage" />} />
-          <Route path="/master/brands" element={<PlaceholderPage name="BrandsPage" />} />
-          <Route path="/master/suppliers" element={<PlaceholderPage name="SuppliersPage" />} />
-          <Route path="/history" element={<PlaceholderPage name="HistoryPage" />} />
-          <Route path="/reports" element={<PlaceholderPage name="ReportsPage" />} />
-          <Route path="/settings" element={<PlaceholderPage name="SettingsPage" />} />
+          {/* Print pages */}
+          <Route path="/print/invoice" element={<PlaceholderPage name="InvoicePrintPage — T9" />} />
+          <Route path="/print/shift-report" element={<PlaceholderPage name="ShiftReportPrintPage — T9" />} />
 
-          {/* Print routes */}
-          <Route path="/invoice/:receiptNumber" element={<PlaceholderPage name="InvoicePrintPage" />} />
-          <Route path="/shift-report/:shiftId" element={<PlaceholderPage name="ShiftReportPrintPage" />} />
+          {/* Protected + AppLayout */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <AppLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route
+              path="sales"
+              element={
+                <RequireShift>
+                  <PlaceholderPage name="KasirPage — T8" />
+                </RequireShift>
+              }
+            />
+            <Route path="master/categories" element={
+              <ProtectedRoute requireAdmin><PlaceholderPage name="CategoriesPage — T6" /></ProtectedRoute>
+            } />
+            <Route path="master/brands" element={
+              <ProtectedRoute requireAdmin><PlaceholderPage name="BrandsPage — T6" /></ProtectedRoute>
+            } />
+            <Route path="master/suppliers" element={
+              <ProtectedRoute requireAdmin><PlaceholderPage name="SuppliersPage — T6" /></ProtectedRoute>
+            } />
+            <Route path="master/products" element={
+              <ProtectedRoute requireAdmin><PlaceholderPage name="ProductsPage — T7" /></ProtectedRoute>
+            } />
+            <Route path="dashboard" element={<ComingSoon name="Dashboard" />} />
+            <Route path="history" element={<ComingSoon name="Riwayat" />} />
+            <Route path="reports" element={<ComingSoon name="Laporan" />} />
+            <Route path="settings" element={<ComingSoon name="Pengaturan" />} />
+            <Route index element={<Navigate to="/sales" replace />} />
+          </Route>
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
     </Providers>
