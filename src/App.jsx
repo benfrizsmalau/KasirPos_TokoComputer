@@ -3,7 +3,9 @@ import { Providers } from './providers.jsx'
 import { ProtectedRoute } from './components/auth/ProtectedRoute.jsx'
 import { RequireShift } from './components/auth/RequireShift.jsx'
 import { AppLayout } from './components/layout/AppLayout.jsx'
+import { LoginPage } from './pages/auth/LoginPage.jsx'
 import { SetupPage } from './pages/auth/SetupPage.jsx'
+import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -26,9 +28,9 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           {/* Public */}
-          <Route path="/login" element={<PlaceholderPage name="LoginPage — T3" />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/setup" element={<SetupPage />} />
-          <Route path="/forgot-password" element={<PlaceholderPage name="ForgotPasswordPage — T3" />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
           {/* Print pages */}
           <Route path="/print/invoice" element={<PlaceholderPage name="InvoicePrintPage — T9" />} />
