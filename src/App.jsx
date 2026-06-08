@@ -6,6 +6,9 @@ import { AppLayout } from './components/layout/AppLayout.jsx'
 import { LoginPage } from './pages/auth/LoginPage.jsx'
 import { SetupPage } from './pages/auth/SetupPage.jsx'
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage.jsx'
+import { BrandsPage } from './pages/master/BrandsPage.jsx'
+import { CategoriesPage } from './pages/master/CategoriesPage.jsx'
+import { SuppliersPage } from './pages/master/SuppliersPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -54,13 +57,13 @@ export default function App() {
               }
             />
             <Route path="master/categories" element={
-              <ProtectedRoute requireAdmin><PlaceholderPage name="CategoriesPage — T6" /></ProtectedRoute>
+              <ProtectedRoute requireAdmin><CategoriesPage /></ProtectedRoute>
             } />
             <Route path="master/brands" element={
-              <ProtectedRoute requireAdmin><PlaceholderPage name="BrandsPage — T6" /></ProtectedRoute>
+              <ProtectedRoute requireAdmin><BrandsPage /></ProtectedRoute>
             } />
             <Route path="master/suppliers" element={
-              <ProtectedRoute requireAdmin><PlaceholderPage name="SuppliersPage — T6" /></ProtectedRoute>
+              <ProtectedRoute requireAdmin><SuppliersPage /></ProtectedRoute>
             } />
             <Route path="master/products" element={
               <ProtectedRoute requireAdmin><PlaceholderPage name="ProductsPage — T7" /></ProtectedRoute>
