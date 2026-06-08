@@ -16,7 +16,6 @@ import { Button } from '../../components/ui/button.jsx'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../components/ui/dialog.jsx'
 import { Input } from '../../components/ui/input.jsx'
 import { Label } from '../../components/ui/label.jsx'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select.jsx'
 
 const schema = z.object({
   sku: z.string().min(1, 'SKU wajib diisi'),
@@ -192,36 +191,45 @@ export function ProductsPage() {
 
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1">
-                <Label>Kategori</Label>
+                <Label htmlFor="product-category">Kategori</Label>
                 <Controller name="categoryId" control={control} render={({ field }) => (
-                  <Select onValueChange={field.onChange} value={field.value || ''}>
-                    <SelectTrigger className="w-full"><SelectValue placeholder="Pilih..." /></SelectTrigger>
-                    <SelectContent>
-                      {categories.map(category => <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <select
+                    id="product-category"
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                  >
+                    <option value="">Pilih...</option>
+                    {categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
+                  </select>
                 )} />
               </div>
               <div className="space-y-1">
-                <Label>Brand</Label>
+                <Label htmlFor="product-brand">Brand</Label>
                 <Controller name="brandId" control={control} render={({ field }) => (
-                  <Select onValueChange={field.onChange} value={field.value || ''}>
-                    <SelectTrigger className="w-full"><SelectValue placeholder="Pilih..." /></SelectTrigger>
-                    <SelectContent>
-                      {brands.map(brand => <SelectItem key={brand.id} value={brand.id}>{brand.name}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <select
+                    id="product-brand"
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                  >
+                    <option value="">Pilih...</option>
+                    {brands.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
+                  </select>
                 )} />
               </div>
               <div className="space-y-1">
-                <Label>Supplier</Label>
+                <Label htmlFor="product-supplier">Supplier</Label>
                 <Controller name="supplierId" control={control} render={({ field }) => (
-                  <Select onValueChange={field.onChange} value={field.value || ''}>
-                    <SelectTrigger className="w-full"><SelectValue placeholder="Pilih..." /></SelectTrigger>
-                    <SelectContent>
-                      {suppliers.map(supplier => <SelectItem key={supplier.id} value={supplier.id}>{supplier.name}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <select
+                    id="product-supplier"
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                  >
+                    <option value="">Pilih...</option>
+                    {suppliers.map(supplier => <option key={supplier.id} value={supplier.id}>{supplier.name}</option>)}
+                  </select>
                 )} />
               </div>
             </div>
