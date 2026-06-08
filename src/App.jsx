@@ -11,6 +11,8 @@ import { CategoriesPage } from './pages/master/CategoriesPage.jsx'
 import { ProductsPage } from './pages/master/ProductsPage.jsx'
 import { SuppliersPage } from './pages/master/SuppliersPage.jsx'
 import { KasirPage } from './pages/kasir/KasirPage.jsx'
+import { InvoicePrintPage } from './pages/invoice/InvoicePrintPage.jsx'
+import { ShiftReportPrintPage } from './pages/invoice/ShiftReportPrintPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -38,8 +40,8 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
           {/* Print pages */}
-          <Route path="/print/invoice" element={<PlaceholderPage name="InvoicePrintPage — T9" />} />
-          <Route path="/print/shift-report" element={<PlaceholderPage name="ShiftReportPrintPage — T9" />} />
+          <Route path="/print/invoice" element={<InvoicePrintPage />} />
+          <Route path="/print/shift-report" element={<ShiftReportPrintPage />} />
 
           {/* Protected + AppLayout */}
           <Route
