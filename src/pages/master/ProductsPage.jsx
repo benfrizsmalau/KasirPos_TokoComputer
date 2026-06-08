@@ -166,7 +166,7 @@ export function ProductsPage() {
       <DataTable columns={columns} data={products} filterPlaceholder="Cari produk / SKU..." />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? 'Edit Produk' : 'Tambah Produk'}</DialogTitle>
           </DialogHeader>
@@ -189,43 +189,43 @@ export function ProductsPage() {
               {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div className="space-y-1">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0 space-y-1">
                 <Label htmlFor="product-category">Kategori</Label>
                 <Controller name="categoryId" control={control} render={({ field }) => (
                   <select
                     id="product-category"
                     value={field.value || ''}
                     onChange={field.onChange}
-                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                    className="h-8 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 pr-8 text-sm text-foreground"
                   >
                     <option value="">Pilih...</option>
                     {categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
                   </select>
                 )} />
               </div>
-              <div className="space-y-1">
+              <div className="min-w-0 space-y-1">
                 <Label htmlFor="product-brand">Brand</Label>
                 <Controller name="brandId" control={control} render={({ field }) => (
                   <select
                     id="product-brand"
                     value={field.value || ''}
                     onChange={field.onChange}
-                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                    className="h-8 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 pr-8 text-sm text-foreground"
                   >
                     <option value="">Pilih...</option>
                     {brands.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
                   </select>
                 )} />
               </div>
-              <div className="space-y-1">
+              <div className="min-w-0 space-y-1 sm:col-span-2">
                 <Label htmlFor="product-supplier">Supplier</Label>
                 <Controller name="supplierId" control={control} render={({ field }) => (
                   <select
                     id="product-supplier"
                     value={field.value || ''}
                     onChange={field.onChange}
-                    className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm text-foreground"
+                    className="h-8 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 pr-8 text-sm text-foreground"
                   >
                     <option value="">Pilih...</option>
                     {suppliers.map(supplier => <option key={supplier.id} value={supplier.id}>{supplier.name}</option>)}
