@@ -13,6 +13,7 @@ import { SuppliersPage } from './pages/master/SuppliersPage.jsx'
 import { KasirPage } from './pages/kasir/KasirPage.jsx'
 import { InvoicePrintPage } from './pages/invoice/InvoicePrintPage.jsx'
 import { ShiftReportPrintPage } from './pages/invoice/ShiftReportPrintPage.jsx'
+import { DashboardPage } from './pages/dashboard/DashboardPage.jsx'
 
 // Auth pages (created in T2-T3, placeholders until then)
 const PlaceholderPage = ({ name }) => (
@@ -72,7 +73,7 @@ export default function App() {
             <Route path="master/products" element={
               <ProtectedRoute requireAdmin><ProductsPage /></ProtectedRoute>
             } />
-            <Route path="dashboard" element={<ComingSoon name="Dashboard" />} />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="history" element={<ComingSoon name="Riwayat" />} />
             <Route path="reports" element={<ComingSoon name="Laporan" />} />
             <Route path="settings" element={<ComingSoon name="Pengaturan" />} />
