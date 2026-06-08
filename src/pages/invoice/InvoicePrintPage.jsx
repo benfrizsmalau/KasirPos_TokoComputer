@@ -103,7 +103,8 @@ export function InvoicePrintPage() {
 
       <style>{`
         @media print {
-          body > * { display: none !important; }
+          body { background: #fff !important; }
+          #root { display: block !important; }
           #print-target { display: block !important; }
           @page { size: A5; margin: 10mm 15mm; }
         }

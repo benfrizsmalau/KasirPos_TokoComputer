@@ -37,7 +37,15 @@
 }
 
 @media print {
-  body > #root { display: none; }
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  #root {
+    display: block;
+  }
+
   #print-target { display: block !important; }
   @page {
     size: A5;
